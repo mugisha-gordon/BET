@@ -1,0 +1,30 @@
+{
+  "name": "bet-platform",
+  "version": "1.0.0",
+  "description": "Full-stack sports betting platform",
+  "private": true,
+  "workspaces": [
+    "app",
+    "server",
+    "admin"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:app\" \"npm run dev:admin\"",
+    "dev:app": "cd app && npm run dev",
+    "dev:server": "cd server && npm run start:dev",
+    "dev:admin": "cd admin && npm run dev",
+    "build": "npm run build:app && npm run build:server && npm run build:admin",
+    "build:app": "cd app && npm run build",
+    "build:server": "cd server && npm run build",
+    "build:admin": "cd admin && npm run build",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "db:migrate": "cd server && npx prisma migrate dev",
+    "db:generate": "cd server && npx prisma generate",
+    "db:seed": "cd server && npx ts-node prisma/seed.ts"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
+
